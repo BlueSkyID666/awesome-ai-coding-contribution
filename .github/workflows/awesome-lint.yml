@@ -1,0 +1,27 @@
+name: awesome-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pinned to the current major so a new upstream rule cannot turn an
+      # untouched README red overnight. Bump deliberately.
+      #
+      # Note: awesome-github also checks the repository metadata, so this job
+      # stays red until the repo has the `awesome` and `awesome-list` topics.
+      - run: npx --yes awesome-lint@2
